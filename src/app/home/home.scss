@@ -1,0 +1,17 @@
+@use '@infragistics/igniteui-angular/theming' as *;
+
+.multiline-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-block: 8px;
+}
+
+.multiline-editor {
+  box-sizing: border-box;
+  width: 100%;
+  field-sizing: content;
+  padding: 8px;
+  overflow: hidden;
+  resize: none;
+  font: inherit;
+}

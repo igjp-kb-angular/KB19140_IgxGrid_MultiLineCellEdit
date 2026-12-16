@@ -1,0 +1,24 @@
+<div style="max-width: 800px; padding: 24px; margin: auto; display: flex; flex-direction: column; gap: 24px">
+  <igx-grid [data]="sampleData()" primaryKey="id" [autoGenerate]="false" height="480px">
+    <igx-column field="name" header="Name" [editable]="true"></igx-column>
+    <igx-column field="country" header="Country" [editable]="true"></igx-column>
+    <!-- ノート列に表示テンプレートと編集テンプレートを設定 -->
+    <igx-column field="note" header="Note" dataType="string" [editable]="true" width="320px">
+      <!-- セルの表示テンプレート = 複数行テキストを表示 -->
+      <ng-template igxCell let-cell="cell">
+        <div class="multiline-text">{{ cell.value }}</div>
+      </ng-template>
+      <!-- セルの編集テンプレート = 複数行テキストを編集 (textarea 要素を使用) -->
+      <ng-template igxCellEditor let-cell="cell">
+        <textarea
+          class="multiline-editor"
+          [(ngModel)]="cell.editValue"
+          [igxFocus]="true"
+          (focus)="onEditorFocus($event)"
+          (keydown)="onEditorKeyDown($event)"
+        ></textarea>
+      </ng-template>
+    </igx-column>
+    <igx-column field="age" header="Age" dataType="number" [editable]="true"></igx-column>
+  </igx-grid>
+</div>
